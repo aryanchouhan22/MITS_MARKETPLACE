@@ -82,7 +82,7 @@ dt{color:var(--muted)} dd{margin:0}
       <h1>MITS Marketplace</h1>
       <p>Pre-owned items from seniors and rooms near campus, all in one place.</p>
     </div>
-    <a class="btn primary" id="addBtn" href="#" target="_blank" rel="noopener">Post a listing</a>
+    <a class="btn primary" id="addBtn" href="post.html">Post a listing</a>
   </header>
 
   <div class="tabs" role="tablist" aria-label="Listing type">
@@ -113,15 +113,13 @@ dt{color:var(--muted)} dd{margin:0}
 </div>
 
 <script>
-/* ====== PASTE YOUR 2 LINKS HERE ====== */
+/* ====== YOUR LINK ====== */
 const CSV_URL  = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS3YJL1pElQF0yGK6ZNLayDtEgtRRvbok_xbM1bz-8h12sdLCW_aHT1QyRzYROYzHghgEeUOdl_FUi4/pub?gid=316845068&single=true&output=csv";   // Sheet > Publish to web > CSV link
-const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScHSMnXEykPNTpf2Ww7v9OsIYFeOY83RBKdrFlEgnub1e1WrA/viewform";       // Form VIEW link (not the edit link)
-/* ======================================= */
+/* "Post a listing" now opens post.html (the Google Form link lives in post.html) */
+/* ======================= */
 
 const $ = s => document.querySelector(s);
 let ALL = [], kind = "all";
-
-document.getElementById("addBtn").href = FORM_URL.startsWith("http") ? FORM_URL : "#";
 
 /* ---- CSV parser (quotes aur multi-line cells handle karta hai) ---- */
 function parseCSV(text){
