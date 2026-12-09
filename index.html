@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MITS Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#18202b; --muted:#5d6877; --line:#dde2ea;
+  --accent:#2447d6; --accent-ink:#ffffff;
+  --sell:#b45309; --sell-bg:#fdf0d5;
+  --rent:#0f766e; --rent-bg:#d9f2ee;
+  --wa:#1a8f4c;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10151c; --card:#18202b; --ink:#eef1f5; --muted:#9aa5b4; --line:#2a3442;
+    --accent:#6f8cff; --accent-ink:#0b1020;
+    --sell:#f6c26b; --sell-bg:#3a2d12;
+    --rent:#6fd6c8; --rent-bg:#12342f;
+    --wa:#3bc47a;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
+header p{margin:0;color:var(--muted);max-width:46ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr;gap:10px;margin-bottom:20px}
+@media (max-width:720px){.filters{grid-template-columns:1fr 1fr}.filters .search{grid-column:1/-1}}
+input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.count{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.photo{aspect-ratio:4/3;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:2.4rem;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{align-self:flex-start;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.tag.sell{background:var(--sell-bg);color:var(--sell)}
+.tag.rent{background:var(--rent-bg);color:var(--rent)}
+.card h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.15rem;line-height:1.25;margin:0}
+.price{font-size:1.4rem;font-weight:700}
+.price small{font-size:.85rem;font-weight:500;color:var(--muted)}
+.meta{color:var(--muted);font-size:.9rem;margin:0}
+details{border-top:1px solid var(--line);padding-top:8px;font-size:.92rem}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+dt{color:var(--muted)} dd{margin:0}
+.wa{margin-top:auto;background:var(--wa);border-color:var(--wa);color:#fff}
+.note{padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+.note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>MITS Marketplace</h1>
+      <p>Seniors ki purani cheezein aur college ke paas ke rooms, ek hi jagah.</p>
+    </div>
+    <a class="btn primary" id="addBtn" href="#" target="_blank" rel="noopener">Apni listing daalo</a>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Listing ka type">
+    <button class="tab" role="tab" data-kind="all" aria-selected="true">Sab</button>
+    <button class="tab" role="tab" data-kind="item" aria-selected="false">Cheezein</button>
+    <button class="tab" role="tab" data-kind="house" aria-selected="false">Room aur PG</button>
+  </div>
+
+  <div class="filters">
+    <input class="search" id="q" type="search" placeholder="Dhoondho: cooler, drawing kit, Thatipur, PG..." aria-label="Search">
+    <select id="cat" aria-label="Category"></select>
+    <input id="max" type="number" min="0" inputmode="numeric" placeholder="Max price (₹)" aria-label="Maximum price">
+    <select id="sort" aria-label="Sort">
+      <option value="new">Sabse nayi</option>
+      <option value="low">Sasti pehle</option>
+      <option value="high">Mehngi pehle</option>
+    </select>
+  </div>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <div id="status"></div>
+</div>
+
+<script>
+/* ====== YAHAN APNI 2 LINKS DAALO ====== */
+const CSV_URL  = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS3YJL1pElQF0yGK6ZNLayDtEgtRRvbok_xbM1bz-8h12sdLCW_aHT1QyRzYROYzHghgEeUOdl_FUi4/pub?gid=316845068&single=true&output=csv";   // Sheet > Publish to web > CSV wala link
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScHSMnXEykPNTpf2Ww7v9OsIYFeOY83RBKdrFlEgnub1e1WrA/viewform";       // Form ka VIEW link (edit link nahi)
+/* ======================================= */
+
+const $ = s => document.querySelector(s);
+let ALL = [], kind = "all";
+
+document.getElementById("addBtn").href = FORM_URL.startsWith("http") ? FORM_URL : "#";
+
+/* ---- CSV parser (quotes aur multi-line cells handle karta hai) ---- */
+function parseCSV(text){
+  const rows=[]; let row=[], cell="", q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; }
+      else cell+=c;
+    } else if(c==='"') q=true;
+    else if(c===','){ row.push(cell); cell=""; }
+    else if(c==='\n'||c==='\r'){
+      if(c==='\r'&&text[i+1]==='\n') i++;
+      row.push(cell); cell=""; rows.push(row); row=[];
+    } else cell+=c;
+  }
+  if(cell!==""||row.length){ row.push(cell); rows.push(row); }
+  return rows.filter(r=>r.some(x=>x.trim()!==""));
+}
+
+/* ---- helpers ---- */
+const num = v => { const n=parseInt(String(v||"").replace(/[^\d]/g,""),10); return isNaN(n)?null:n; };
+const rupee = n => n==null ? "—" : "₹" + n.toLocaleString("en-IN");
+function driveId(url){
+  if(!url) return null;
+  if(/\/folders\//.test(url)) return null;
+  const m = url.match(/\/d\/([\w-]+)/) || url.match(/[?&]id=([\w-]+)/);
+  return m ? m[1] : null;
+}
+function waLink(phone, text){
+  let d = String(phone||"").replace(/\D/g,"");
+  if(d.length>10) d = d.slice(-10);
+  if(d.length!==10) return null;
+  return "https://wa.me/91"+d+"?text="+encodeURIComponent(text);
+}
+function el(tag, cls, text){
+  const e=document.createElement(tag);
+  if(cls) e.className=cls;
+  if(text!=null) e.textContent=text;
+  return e;
+}
+
+/* ---- sheet rows -> listings ---- */
+function toListings(rows){
+  const head = rows[0].map(h=>h.trim().toLowerCase());
+  const get = (r, prefix) => {
+    prefix = prefix.toLowerCase();
+    for(let i=0;i<head.length;i++){
+      if(head[i].startsWith(prefix) && (r[i]||"").trim()) return r[i].trim();
+    }
+    return "";
+  };
+  const appIdx = head.findIndex(h=>h==="approved");
+  if(appIdx<0) throw new Error("Sheet mein 'Approved' naam ka column nahi mila.");
+  const out=[];
+  rows.slice(1).forEach((r,idx)=>{
+    if((r[appIdx]||"").trim().toLowerCase()!=="yes") return;
+    const what = get(r,"Aap kya listing").toLowerCase();
+    const isItem = what.includes("cheez") || (!what && get(r,"Cheez ka naam"));
+    const photoLink = get(r,"Photos ka Google Drive link");
+    const base = {
+      order: idx,
+      phone: get(r,"WhatsApp number"),
+      seller: get(r,"Aapka naam"),
+      photoLink, photoId: driveId(photoLink),
+    };
+    if(isItem){
+      out.push({...base, kind:"item",
+        title:get(r,"Cheez ka naam")||"Naam nahi diya",
+        cat:get(r,"Category")||"Dusra",
+        price:num(get(r,"Kitne rupaye")),
+        cond:get(r,"Condition"), age:get(r,"Kitna purana"),
+        nego:get(r,"Bhav"), desc:get(r,"Description"),
+        where:get(r,"Cheez abhi kahan")});
+    } else {
+      const type=get(r,"Type")||"Room";
+      const area=get(r,"Area ya colony");
+      out.push({...base, kind:"house",
+        title: type + (area? " · "+area : ""),
+        cat:type, price:num(get(r,"Kiraya per month")),
+        deposit:num(get(r,"Security deposit")),
+        area, dist:get(r,"MITS se kitni"), forWho:get(r,"Kiske liye"),
+        amen:get(r,"Kya-kya milta hai"), from:get(r,"Kab se khali"),
+        minMonths:get(r,"Kam se kam"), rules:get(r,"Rules")});
+    }
+  });
+  return out;
+}
+
+/* ---- render ---- */
+function card(l){
+  const c=el("article","card");
+  const ph=el("div","photo");
+  if(l.photoId){
+    const img=document.createElement("img");
+    img.loading="lazy"; img.alt=l.title;
+    img.src="https://drive.google.com/thumbnail?id="+l.photoId+"&sz=w600";
+    img.onerror=()=>{ph.textContent=l.kind==="item"?"📦":"🏠";};
+    ph.appendChild(img);
+  } else ph.textContent = l.kind==="item" ? "📦" : "🏠";
+  c.appendChild(ph);
+
+  const b=el("div","body");
+  b.appendChild(el("span","tag "+(l.kind==="item"?"sell":"rent"), l.kind==="item"?"Bikri":"Kiraya"));
+  b.appendChild(el("h2",null,l.title));
+
+  const p=el("div","price", rupee(l.price));
+  if(l.kind==="house") p.appendChild(el("small",null," / mahina"));
+  b.appendChild(p);
+
+  if(l.kind==="item"){
+    b.appendChild(el("p","meta",[l.cat,l.cond].filter(Boolean).join(", ")));
+  } else {
+    b.appendChild(el("p","meta",[l.dist&&("MITS se "+l.dist), l.forWho].filter(Boolean).join(", ")));
+  }
+
+  const rows = l.kind==="item"
+    ? [["Kitna purana",l.age],["Bhav",l.nego],["Kahan mil sakti hai",l.where],["Details",l.desc]]
+    : [["Deposit",l.deposit!=null?rupee(l.deposit):""],["Milta hai",l.amen],["Kab se khali",l.from],["Kam se kam",l.minMonths],["Rules",l.rules]];
+  const shown = rows.filter(r=>r[1]);
+  if(shown.length || l.photoLink){
+    const d=document.createElement("details");
+    d.appendChild(el("summary",null,"Poori detail"));
+    const dl=document.createElement("dl");
+    shown.forEach(([k,v])=>{ dl.appendChild(el("dt",null,k)); dl.appendChild(el("dd",null,v)); });
+    d.appendChild(dl);
+    if(l.photoLink && /^https?:\/\//.test(l.photoLink)){
+      const a=el("a",null,"Saari photos dekho");
+      a.href=l.photoLink; a.target="_blank"; a.rel="noopener";
+      a.style.display="inline-block"; a.style.marginTop="8px";
+      d.appendChild(a);
+    }
+    b.appendChild(d);
+  }
+
+  const msg = "Namaste"+(l.seller?" "+l.seller:"")+", MITS Marketplace par aapki listing '"+l.title+"' dekhi. Kya ye abhi available hai?";
+  const w = waLink(l.phone, msg);
+  if(w){
+    const a=el("a","btn wa","WhatsApp par baat karo");
+    a.href=w; a.target="_blank"; a.rel="noopener";
+    b.appendChild(a);
+  }
+  c.appendChild(b);
+  return c;
+}
+
+function refreshCategories(){
+  const pool = ALL.filter(l=>kind==="all"||l.kind===kind);
+  const cats=[...new Set(pool.map(l=>l.cat))].sort();
+  const sel=$("#cat"), cur=sel.value;
+  sel.innerHTML="";
+  const first=document.createElement("option"); first.value=""; first.textContent="Saari categories";
+  sel.appendChild(first);
+  cats.forEach(c=>{const o=document.createElement("option"); o.value=c; o.textContent=c; sel.appendChild(o);});
+  if(cats.includes(cur)) sel.value=cur;
+}
+
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  const cat=$("#cat").value;
+  const max=num($("#max").value);
+  let list=ALL.filter(l=>{
+    if(kind!=="all" && l.kind!==kind) return false;
+    if(cat && l.cat!==cat) return false;
+    if(max!=null && (l.price==null || l.price>max)) return false;
+    if(q){
+      const hay=[l.title,l.cat,l.desc,l.area,l.amen,l.where,l.dist].join(" ").toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const s=$("#sort").value;
+  list.sort((a,b)=> s==="low" ? (a.price??1e12)-(b.price??1e12)
+                  : s==="high"? (b.price??-1)-(a.price??-1)
+                  : b.order-a.order);
+  const grid=$("#grid"); grid.innerHTML="";
+  list.forEach(l=>grid.appendChild(card(l)));
+  $("#count").textContent = list.length+" listing"+(list.length===1?"":"s");
+  const st=$("#status"); st.innerHTML="";
+  if(!list.length && ALL.length){
+    const n=el("div","note"); n.innerHTML="<b>Kuch nahi mila.</b> Search ya filter badal ke dekho.";
+    st.appendChild(n);
+  }
+}
+
+/* ---- events ---- */
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  kind=t.dataset.kind;
+  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));
+  $("#cat").value=""; refreshCategories(); render();
+}));
+["input","change"].forEach(ev=>["#q","#cat","#max","#sort"].forEach(s=>$(s).addEventListener(ev,render)));
+
+/* ---- load ---- */
+function showNote(html){ const n=el("div","note"); n.innerHTML=html; $("#status").innerHTML=""; $("#status").appendChild(n); $("#count").textContent=""; }
+
+(async function init(){
+  if(!CSV_URL.startsWith("http")){
+    showNote("<b>Setup baaki hai.</b> File ke upar <code>CSV_URL</code> mein apni published Sheet ka CSV link paste karo.");
+    return;
+  }
+  showNote("Listings load ho rahi hain...");
+  try{
+    const res=await fetch(CSV_URL,{cache:"no-store"});
+    if(!res.ok) throw new Error("Sheet nahi khuli (status "+res.status+"). Publish to web check karo.");
+    const rows=parseCSV(await res.text());
+    if(rows.length<1) throw new Error("Sheet khaali hai.");
+    ALL=toListings(rows);
+    $("#status").innerHTML="";
+    refreshCategories();
+    render();
+    if(!ALL.length){
+      const h=rows[0].map(x=>x.trim().toLowerCase());
+      const ai=h.indexOf("approved");
+      const vals=[...new Set(rows.slice(1).map(r=>(r[ai]||"").trim()||"(khaali)"))].join(", ");
+      const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+      showNote("<b>Abhi koi approved listing nahi hai.</b><br>Check: Sheet se "+(rows.length-1)+" row(s) padhi gayi. Approved column mein ye values mili: <b>"+esc(vals)+"</b><br>Aakhri columns: "+esc(rows[0].slice(-3).join(" | "))+"<br>Agar 'Yes' nahi dikh raha, toh Sheet ka update abhi publish nahi hua. 5 minute ruko aur refresh karo.");
+    }
+  }catch(e){
+    showNote("<b>Listings load nahi ho payin.</b><br>"+String(e.message||e));
+  }
+})();
+</script>
+</body>
+</html>
