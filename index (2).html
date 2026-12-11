@@ -114,15 +114,15 @@ dt{color:var(--muted)} dd{margin:0}
 
 <script>
 /* ====== YOUR LINK ====== */
-const CSV_URL  = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS3YJL1pElQF0yGK6ZNLayDtEgtRRvbok_xbM1bz-8h12sdLCW_aHT1QyRzYROYzHghgEeUOdl_FUi4/pub?gid=316845068&single=true&output=csv";   // Sheet > Publish to web > CSV link
+const SHEET_CSV_LINK  = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS3YJL1pElQF0yGK6ZNLayDtEgtRRvbok_xbM1bz-8h12sdLCW_aHT1QyRzYROYzHghgEeUOdl_FUi4/pub?gid=316845068&single=true&output=csv";   // Sheet > Publish to web > CSV link
 /* "Post a listing" now opens post.html (the Google Form link lives in post.html) */
 /* ======================= */
 
 const $ = s => document.querySelector(s);
-let ALL = [], kind = "all";
+let allListings = [], kind = "all";
 
 /* ---- CSV parser (quotes aur multi-line cells handle karta hai) ---- */
-function parseCSV(text){
+function readCsvRows(text){
   const rows=[]; let row=[], cell="", q=false;
   for(let i=0;i<text.length;i++){
     const c=text[i];
@@ -141,15 +141,15 @@ function parseCSV(text){
 }
 
 /* ---- helpers ---- */
-const num = v => { const n=parseInt(String(v||"").replace(/[^\d]/g,""),10); return isNaN(n)?null:n; };
-const rupee = n => n==null ? "—" : "₹" + n.toLocaleString("en-IN");
-function driveId(url){
+const parseAmount = v => { const n=parseInt(String(v||"").replace(/[^\d]/g,""),10); return isNaN(n)?null:n; };
+const formatRupees = n => n==null ? "—" : "₹" + n.toLocaleString("en-IN");
+function extractDriveId(url){
   if(!url) return null;
   if(/\/folders\//.test(url)) return null;
   const m = url.match(/\/d\/([\w-]+)/) || url.match(/[?&]id=([\w-]+)/);
   return m ? m[1] : null;
 }
-function parseCoords(str){
+function readCoordinates(str){
   str=String(str||"");
   let m=str.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || str.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
   if(!m) return null;
@@ -157,23 +157,23 @@ function parseCoords(str){
   if(!(lat>=-90&&lat<=90&&lng>=-180&&lng<=180)) return null;
   return {lat,lng};
 }
-function kmBetween(a,b,c,d){
+function calculateDistance(a,b,c,d){
   const R=6371, rad=x=>x*Math.PI/180;
   const dLat=rad(c-a), dLng=rad(d-b);
   const h=Math.sin(dLat/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(dLng/2)**2;
   return 2*R*Math.asin(Math.sqrt(h));
 }
-function fmtKm(k){ return k<1 ? Math.round(k*100)*10+" m" : k.toFixed(1)+" km"; }
-let userPos=null;
+function formatDistance(k){ return k<1 ? Math.round(k*100)*10+" m" : k.toFixed(1)+" km"; }
+let visitorPosition=null;
 
-function mapLink(l){
+function createMapLink(l){
   if(l.lat!=null) return "https://www.google.com/maps/search/?api=1&query="+l.lat+","+l.lng;
   const pin=(l.pin||"").trim();
   if(/^https:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(pin)) return pin;
   if(l.area) return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(l.area+", Gwalior");
   return null;
 }
-function waLink(phone, text){
+function createWhatsAppLink(phone, text){
   let d = String(phone||"").replace(/\D/g,"");
   if(d.length>10) d = d.slice(-10);
   if(d.length!==10) return null;
@@ -187,7 +187,7 @@ function el(tag, cls, text){
 }
 
 /* ---- sheet rows -> listings ---- */
-function toListings(rows){
+function buildListings(rows){
   const head = rows[0].map(h=>h.trim().toLowerCase());
   const get = (r, prefixes) => {
     const list = (Array.isArray(prefixes)?prefixes:[prefixes]).map(x=>x.toLowerCase());
@@ -210,13 +210,13 @@ function toListings(rows){
       order: idx,
       phone: get(r,"WhatsApp"),
       seller: get(r,["Your name","Aapka naam"]),
-      photoLink, photoId: driveId(photoLink),
+      photoLink, photoId: extractDriveId(photoLink),
     };
     if(isItem){
       out.push({...base, kind:"item",
         title:get(r,["Item name","Cheez ka naam"])||"Untitled item",
         cat:get(r,"Category")||"Other",
-        price:num(get(r,["Asking price","Kitne rupaye"])),
+        price:parseAmount(get(r,["Asking price","Kitne rupaye"])),
         cond:get(r,"Condition"), age:get(r,["Age of item","Kitna purana"]),
         nego:get(r,["Is the price negotiable","Bhav"]), desc:get(r,"Description"),
         where:get(r,["Item location","Cheez abhi kahan"])});
@@ -225,11 +225,11 @@ function toListings(rows){
       const area=get(r,["Area or locality","Area ya colony"]);
       out.push({...base, kind:"house",
         title: type + (area? " · "+area : ""),
-        cat:type, price:num(get(r,["Monthly rent","Kiraya per month"])),
-        deposit:num(get(r,"Security deposit")),
+        cat:type, price:parseAmount(get(r,["Monthly rent","Kiraya per month"])),
+        deposit:parseAmount(get(r,"Security deposit")),
         area, dist:get(r,["Distance from MITS","MITS se kitni"]), forWho:get(r,["Suitable for","Kiske liye"]),
         pin:get(r,"Google Maps"),
-        ...(()=>{const c=parseCoords(get(r,"Google Maps"));return c?{lat:c.lat,lng:c.lng}:{lat:null,lng:null};})(),
+        ...(()=>{const c=readCoordinates(get(r,"Google Maps"));return c?{lat:c.lat,lng:c.lng}:{lat:null,lng:null};})(),
         amen:get(r,["Amenities","Kya-kya milta hai"]), from:get(r,["Available from","Kab se khali"]),
         minMonths:get(r,["Minimum stay","Kam se kam"]), rules:get(r,["House rules","Rules"])});
     }
@@ -237,9 +237,9 @@ function toListings(rows){
   return out;
 }
 
-/* ---- render ---- */
-function card(l){
-  const c=el("article","card");
+/* ---- displayListings ---- */
+function buildListingCard(l){
+  const c=el("article","buildListingCard");
   const ph=el("div","photo");
   if(l.photoId){
     const img=document.createElement("img");
@@ -254,19 +254,19 @@ function card(l){
   b.appendChild(el("span","tag "+(l.kind==="item"?"sell":"rent"), l.kind==="item"?"For sale":"For rent"));
   b.appendChild(el("h2",null,l.title));
 
-  const p=el("div","price", rupee(l.price));
+  const p=el("div","price", formatRupees(l.price));
   if(l.kind==="house") p.appendChild(el("small",null," / month"));
   b.appendChild(p);
 
   if(l.kind==="item"){
     b.appendChild(el("p","meta",[l.cat,l.cond].filter(Boolean).join(", ")));
   } else {
-    b.appendChild(el("p","meta",[l.dist&&(l.dist+" from MITS"), l.forWho, l._d!=null&&(fmtKm(l._d)+" from you")].filter(Boolean).join(", ")));
+    b.appendChild(el("p","meta",[l.dist&&(l.dist+" from MITS"), l.forWho, l._d!=null&&(formatDistance(l._d)+" from you")].filter(Boolean).join(", ")));
   }
 
   const rows = l.kind==="item"
     ? [["Age",l.age],["Negotiable",l.nego],["Location",l.where],["Details",l.desc]]
-    : [["Deposit",l.deposit!=null?rupee(l.deposit):""],["Amenities",l.amen],["Available from",l.from],["Minimum stay",l.minMonths],["Rules",l.rules]];
+    : [["Deposit",l.deposit!=null?formatRupees(l.deposit):""],["Amenities",l.amen],["Available from",l.from],["Minimum stay",l.minMonths],["Rules",l.rules]];
   const shown = rows.filter(r=>r[1]);
   if(shown.length || l.photoLink){
     const d=document.createElement("details");
@@ -284,7 +284,7 @@ function card(l){
   }
 
   if(l.kind==="house"){
-    const m=mapLink(l);
+    const m=createMapLink(l);
     if(m){
       const a=el("a","btn","View on map");
       a.href=m; a.target="_blank"; a.rel="noopener";
@@ -292,7 +292,7 @@ function card(l){
     }
   }
   const msg = "Hello"+(l.seller?" "+l.seller:"")+", I saw your listing '"+l.title+"' on MITS Marketplace. Is it still available?";
-  const w = waLink(l.phone, msg);
+  const w = createWhatsAppLink(l.phone, msg);
   if(w){
     const a=el("a","btn wa","Chat on WhatsApp");
     a.href=w; a.target="_blank"; a.rel="noopener";
@@ -302,8 +302,8 @@ function card(l){
   return c;
 }
 
-function refreshCategories(){
-  const pool = ALL.filter(l=>kind==="all"||l.kind===kind);
+function updateCategories(){
+  const pool = allListings.filter(l=>kind==="all"||l.kind===kind);
   const cats=[...new Set(pool.map(l=>l.cat))].sort();
   const sel=$("#cat"), cur=sel.value;
   sel.innerHTML="";
@@ -313,11 +313,11 @@ function refreshCategories(){
   if(cats.includes(cur)) sel.value=cur;
 }
 
-function render(){
+function displayListings(){
   const q=$("#q").value.trim().toLowerCase();
   const cat=$("#cat").value;
-  const max=num($("#max").value);
-  let list=ALL.filter(l=>{
+  const max=parseAmount($("#max").value);
+  let list=allListings.filter(l=>{
     if(kind!=="all" && l.kind!==kind) return false;
     if(cat && l.cat!==cat) return false;
     if(max!=null && (l.price==null || l.price>max)) return false;
@@ -328,7 +328,7 @@ function render(){
     return true;
   });
   const s=$("#sort").value;
-  ALL.forEach(l=>{ l._d=(userPos&&l.lat!=null)?kmBetween(userPos.lat,userPos.lng,l.lat,l.lng):null; });
+  allListings.forEach(l=>{ l._d=(visitorPosition&&l.lat!=null)?calculateDistance(visitorPosition.lat,visitorPosition.lng,l.lat,l.lng):null; });
   if(s==="near"){
     list.sort((a,b)=>(a._d??1e9)-(b._d??1e9));
   } else
@@ -336,10 +336,10 @@ function render(){
                   : s==="high"? (b.price??-1)-(a.price??-1)
                   : b.order-a.order);
   const grid=$("#grid"); grid.innerHTML="";
-  list.forEach(l=>grid.appendChild(card(l)));
+  list.forEach(l=>grid.appendChild(buildListingCard(l)));
   $("#count").textContent = list.length+" listing"+(list.length===1?"":"s");
   const st=$("#status"); st.innerHTML="";
-  if(!list.length && ALL.length){
+  if(!list.length && allListings.length){
     const n=el("div","note"); n.innerHTML="<b>No listings found.</b> Try a different search or filter.";
     st.appendChild(n);
   }
@@ -349,23 +349,23 @@ function render(){
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
   kind=t.dataset.kind;
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));
-  $("#cat").value=""; refreshCategories(); render();
+  $("#cat").value=""; updateCategories(); displayListings();
 }));
-["input","change"].forEach(ev=>["#q","#cat","#max","#sort"].forEach(s=>$(s).addEventListener(ev,render)));
+["input","change"].forEach(ev=>["#q","#cat","#max","#sort"].forEach(s=>$(s).addEventListener(ev,displayListings)));
 
 $("#nearBtn").addEventListener("click",()=>{
   const msg=$("#nearMsg");
   if(!navigator.geolocation){ msg.textContent="Your browser does not support location."; return; }
   msg.textContent="Finding your location...";
   navigator.geolocation.getCurrentPosition(pos=>{
-    userPos={lat:pos.coords.latitude,lng:pos.coords.longitude};
+    visitorPosition={lat:pos.coords.latitude,lng:pos.coords.longitude};
     const sel=$("#sort");
     if(!sel.querySelector('option[value="near"]')){
       const o=document.createElement("option"); o.value="near"; o.textContent="Nearest to me"; sel.insertBefore(o,sel.firstChild);
     }
     sel.value="near";
     msg.textContent="Sorted by distance. Your location stays in your browser and is not saved or shared. Listings without a map location appear last.";
-    render();
+    displayListings();
   },err=>{
     msg.textContent = err.code===1
       ? "Location access was blocked. Allow location for this site in your browser settings and try again."
@@ -377,21 +377,21 @@ $("#nearBtn").addEventListener("click",()=>{
 function showNote(html){ const n=el("div","note"); n.innerHTML=html; $("#status").innerHTML=""; $("#status").appendChild(n); $("#count").textContent=""; }
 
 (async function init(){
-  if(!CSV_URL.startsWith("http")){
-    showNote("<b>Setup incomplete.</b> Paste your published Sheet CSV link into <code>CSV_URL</code> at the top of the file.");
+  if(!SHEET_CSV_LINK.startsWith("http")){
+    showNote("<b>Setup incomplete.</b> Paste your published Sheet CSV link into <code>SHEET_CSV_LINK</code> at the top of the file.");
     return;
   }
   showNote("Loading listings...");
   try{
-    const res=await fetch(CSV_URL,{cache:"no-store"});
+    const res=await fetch(SHEET_CSV_LINK,{cache:"no-store"});
     if(!res.ok) throw new Error("Could not open the sheet (status "+res.status+"). Check Publish to web.");
-    const rows=parseCSV(await res.text());
+    const rows=readCsvRows(await res.text());
     if(rows.length<1) throw new Error("The sheet is empty.");
-    ALL=toListings(rows);
+    allListings=buildListings(rows);
     $("#status").innerHTML="";
-    refreshCategories();
-    render();
-    if(!ALL.length){
+    updateCategories();
+    displayListings();
+    if(!allListings.length){
       const h=rows[0].map(x=>x.trim().toLowerCase());
       const ai=h.indexOf("approved");
       const vals=[...new Set(rows.slice(1).map(r=>(r[ai]||"").trim()||"(empty)"))].join(", ");
