@@ -1,260 +1,1306 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Post a Listing · MITS Marketplace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f4f6f9; --bg-rgb:244,246,249; --card:#ffffff; --ink:#18202b; --muted:#5d6877; --line:#dde2ea;
-  --accent:#2447d6; --accent-ink:#ffffff; --ok:#1a8f4c; --err:#c0392b;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#10151c; --bg-rgb:16,21,28; --card:#18202b; --ink:#eef1f5; --muted:#9aa5b4; --line:#2a3442;
-    --accent:#6f8cff; --accent-ink:#0b1020; --ok:#3bc47a; --err:#ff8a7a;
-  }
-}
-*{box-sizing:border-box}
-body::before{
-  content:"";position:fixed;inset:0;z-index:-1;
-  background:
-    radial-gradient(circle at 12% 0%, rgba(36,71,214,.16), transparent 45%),
-    radial-gradient(circle at 92% 8%, rgba(15,118,110,.14), transparent 40%),
-    linear-gradient(rgba(var(--bg-rgb),.86), rgba(var(--bg-rgb),.93)),
-    url("bg.jpg") center/cover no-repeat,
-    var(--bg);
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-.wrap{max-width:680px;margin:0 auto;padding:20px 16px 56px}
-.back{display:inline-block;margin-bottom:14px;color:var(--accent);font-weight:700;text-decoration:none}
-h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
-.sub{margin:0 0 18px;color:var(--muted)}
-.steps{display:flex;gap:6px;margin-bottom:16px}
-.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}
-.steps i.on{background:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:16px}
-.card h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.2rem;margin:0}
-.f label,.f legend{display:block;font-weight:700;margin-bottom:6px;padding:0}
-.f legend{float:left;width:100%}
-.f fieldset{border:0;padding:0;margin:0;min-width:0}
-.req{color:var(--err)}
-.hint{color:var(--muted);font-size:.85rem;margin:4px 0 0}
-input[type=text],input[type=email],input[type=tel],input[type=number],input[type=url],input[type=date],select,textarea{
-  width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
-textarea{min-height:90px;resize:vertical}
-.opts{display:grid;gap:8px;clear:both}
-.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:400}
-.opt input{accent-color:var(--accent);width:18px;height:18px;margin:0}
-.opt:has(input:checked){border-color:var(--accent);background:rgba(36,71,214,.08)}
-.f.bad input[type=text],.f.bad input[type=email],.f.bad input[type=tel],.f.bad input[type=number],.f.bad select,.f.bad textarea,.f.bad .opt{border-color:var(--err)}
-.err{color:var(--err);font-size:.85rem;margin:4px 0 0;display:none}
-.f.bad .err{display:block}
-input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
-.row{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);margin-left:auto}
-.btn[disabled]{opacity:.6;cursor:wait}
-.note{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.92rem}
-.done{text-align:center;padding:32px 18px}
-.done .big{font-size:2.6rem}
-.hide{display:none!important}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Post a Listing · MITS Marketplace</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f4f6f9;
+            --bg-rgb: 244, 246, 249;
+            --card: #ffffff;
+            --ink: #18202b;
+            --muted: #5d6877;
+            --line: #dde2ea;
+
+            --accent: #2447d6;
+            --accent-ink: #ffffff;
+
+            --ok: #1a8f4c;
+            --err: #c0392b;
+        }
+
+        /* Dark Theme */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #10151c;
+                --bg-rgb: 16, 21, 28;
+                --card: #18202b;
+                --ink: #eef1f5;
+                --muted: #9aa5b4;
+                --line: #2a3442;
+
+                --accent: #6f8cff;
+                --accent-ink: #0b1020;
+
+                --ok: #3bc47a;
+                --err: #ff8a7a;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Background Styling */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+
+            background:
+                radial-gradient(circle at 12% 0%, rgba(36, 71, 214, .16), transparent 45%),
+                radial-gradient(circle at 92% 8%, rgba(15, 118, 110, .14), transparent 40%),
+                linear-gradient(
+                    rgba(var(--bg-rgb), .86),
+                    rgba(var(--bg-rgb), .93)
+                ),
+                url("bg.jpg") center / cover no-repeat,
+                var(--bg);
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+
+            font-family: "DM Sans", system-ui, -apple-system,
+                "Segoe UI", Roboto, sans-serif;
+
+            line-height: 1.5;
+
+            padding:
+                env(safe-area-inset-top, 0px)
+                0
+                env(safe-area-inset-bottom, 0px);
+        }
+
+        .wrap {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px 16px 56px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 14px;
+
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        h1 {
+            font-family: "Bricolage Grotesque", system-ui, sans-serif;
+            font-size: clamp(1.7rem, 5vw, 2.4rem);
+            line-height: 1.1;
+
+            margin: 0 0 6px;
+            letter-spacing: -.02em;
+        }
+
+        .sub {
+            margin: 0 0 18px;
+            color: var(--muted);
+        }
+
+        /* Progress Indicator */
+        .steps {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .steps i {
+            flex: 1;
+            height: 5px;
+            border-radius: 9px;
+            background: var(--line);
+        }
+
+        .steps i.on {
+            background: var(--accent);
+        }
+
+        /* Form Card */
+        .card {
+            display: grid;
+            gap: 16px;
+
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+
+            padding: 18px;
+        }
+
+        .card h2 {
+            font-family: "Bricolage Grotesque", system-ui, sans-serif;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        .f label,
+        .f legend {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 6px;
+            padding: 0;
+        }
+
+        .f legend {
+            float: left;
+            width: 100%;
+        }
+
+        .f fieldset {
+            border: 0;
+            padding: 0;
+            margin: 0;
+            min-width: 0;
+        }
+
+        .req {
+            color: var(--err);
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: .85rem;
+            margin: 4px 0 0;
+        }
+
+        /* Form Controls */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="url"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+
+            padding: 10px 12px;
+
+            border-radius: 10px;
+            border: 1px solid var(--line);
+
+            background: var(--card);
+            color: var(--ink);
+
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        /* Radio Options */
+        .opts {
+            display: grid;
+            gap: 8px;
+            clear: both;
+        }
+
+        .opt {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 10px 12px;
+
+            border: 1px solid var(--line);
+            border-radius: 10px;
+
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .opt input {
+            accent-color: var(--accent);
+
+            width: 18px;
+            height: 18px;
+
+            margin: 0;
+        }
+
+        .opt:has(input:checked) {
+            border-color: var(--accent);
+            background: rgba(36, 71, 214, .08);
+        }
+
+        /* Validation Errors */
+        .f.bad input[type="text"],
+        .f.bad input[type="email"],
+        .f.bad input[type="tel"],
+        .f.bad input[type="number"],
+        .f.bad select,
+        .f.bad textarea,
+        .f.bad .opt {
+            border-color: var(--err);
+        }
+
+        .err {
+            display: none;
+
+            color: var(--err);
+            font-size: .85rem;
+
+            margin: 4px 0 0;
+        }
+
+        .f.bad .err {
+            display: block;
+        }
+
+        /* Keyboard Focus */
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        .btn:focus-visible,
+        .opt:has(input:focus-visible) {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Navigation Buttons */
+        .row {
+            display: flex;
+            gap: 10px;
+
+            justify-content: space-between;
+            flex-wrap: wrap;
+
+            margin-top: 4px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 11px 20px;
+
+            border-radius: 10px;
+            border: 1px solid var(--line);
+
+            background: var(--card);
+            color: var(--ink);
+
+            font: inherit;
+            font-weight: 700;
+
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: var(--accent-ink);
+
+            border-color: var(--accent);
+            margin-left: auto;
+        }
+
+        .btn[disabled] {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        /* Informational Messages */
+        .note {
+            padding: 14px;
+
+            border: 1px dashed var(--line);
+            border-radius: 12px;
+
+            color: var(--muted);
+            font-size: .92rem;
+        }
+
+        .done {
+            text-align: center;
+            padding: 32px 18px;
+        }
+
+        .done .big {
+            font-size: 2.6rem;
+        }
+
+        .hide {
+            display: none !important;
+        }
+    </style>
 </head>
+
 <body>
-<div class="wrap">
-  <a class="back" href="index.html">← Back to Marketplace</a>
-  <h1>Post a listing</h1>
-  <p class="sub">MITS ke students ke liye: purani cheezein becho ya room/makan kiraye par do.</p>
 
-  <div class="steps" id="steps"><i></i><i></i><i></i></div>
-  <div id="setup" class="note hide"></div>
-  <form id="form" class="card" novalidate></form>
-  <div id="done" class="card done hide">
-    <div class="big">✅</div>
-    <h2>Listing submitted!</h2>
-    <p class="sub">Admin approve karte hi aapki listing MITS Marketplace par dikhne lagegi (thoda time lag sakta hai).</p>
-    <div class="row" style="justify-content:center">
-      <a class="btn primary" style="margin-left:0" href="index.html">Go to Marketplace</a>
-      <button class="btn" type="button" id="again">Post another</button>
+    <div class="wrap">
+
+        <a class="back" href="index.html">
+            ← Back to Marketplace
+        </a>
+
+        <h1>Post a listing</h1>
+
+        <p class="sub">
+            MITS ke students ke liye: purani cheezein becho ya room/makan kiraye par do.
+        </p>
+
+        <!-- Progress Steps -->
+        <div class="steps" id="steps">
+            <i></i>
+            <i></i>
+            <i></i>
+        </div>
+
+        <!-- Setup Information -->
+        <div id="setup" class="note hide"></div>
+
+        <!-- Dynamic Listing Form -->
+        <form id="form" class="card" novalidate></form>
+
+        <!-- Submission Success Screen -->
+        <div id="done" class="card done hide">
+
+            <div class="big">✅</div>
+
+            <h2>Listing submitted!</h2>
+
+            <p class="sub">
+                Admin approve karte hi aapki listing MITS Marketplace par dikhne lagegi
+                (thoda time lag sakta hai).
+            </p>
+
+            <div class="row" style="justify-content:center">
+
+                <a class="btn primary"
+                   style="margin-left:0"
+                   href="index.html">
+                    Go to Marketplace
+                </a>
+
+                <button class="btn" type="button" id="again">
+                    Post another
+                </button>
+
+            </div>
+        </div>
+
     </div>
-  </div>
-</div>
 
-<script>
-/* ============ SETUP (one time) ============
-   1. FORM_ID  : the long part of your form link between /d/e/ and /viewform
-   2. ENTRY    : Google "entry.XXXXXXXXX" id of every question.
-                 How to get them: README / chat instructions (Pre-filled link method).
-   3. Choice values (options) MUST match your Google Form options exactly. */
-const FORM_ID = "1FAIpQLScHSMnXEykPNTpf2Ww7v9OsIYFeOY83RBKdrFlEgnub1e1WrA";
-const FORM_ACTION = "https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse";
-const FORM_VIEW   = "https://docs.google.com/forms/d/e/" + FORM_ID + "/viewform";
+    <script>
 
-const ENTRY = {
-  email:"", name:"", phone:"", who:"", what:"",
-  // item
-  iName:"", iCat:"", iPrice:"", iCond:"", iAge:"", iNego:"", iDesc:"", iWhere:"", iPhotos:"",
-  // room / house
-  hType:"", hArea:"", hRent:"", hDeposit:"", hDist:"", hFor:"", hMap:"", hAmen:"", hFrom:"", hMin:"", hRules:"", hPhotos:""
-};
+        /* ==========================================
+           GOOGLE FORMS CONFIGURATION
+        ========================================== */
 
-/* ============ Form definition ============ */
-const WHO = ["MITS student","Senior ya pass-out","PG ya makan owner","Dusra"];
-const WHAT_ITEM = "Koi cheez bechni hai", WHAT_HOUSE = "Room, flat ya makan dena hai";
+        const FORM_ID = "1FAIpQLScHSMnXEykPNTpf2Ww7v9OsIYFeOY83RBKdrFlEgnub1e1WrA";
 
-const S1 = [
-  {k:"email", label:"Email", type:"email", req:1, ph:"Your email"},
-  {k:"name",  label:"Aapka naam", type:"text", req:1, ph:"Your answer"},
-  {k:"phone", label:"WhatsApp number", type:"tel", req:1, ph:"10-digit number", hint:"Buyers will contact you on this number."},
-  {k:"who",   label:"Aap kaun ho?", type:"radio", req:1, opts:WHO},
-  {k:"what",  label:"Aap kya listing karna chahte ho?", type:"radio", req:1, opts:[WHAT_ITEM,WHAT_HOUSE]}
-];
-const S_ITEM = [
-  {k:"iName", label:"Cheez ka naam", type:"text", req:1, ph:"e.g. Study table, Cycle, Drafter"},
-  {k:"iCat",  label:"Category", type:"select", req:1, opts:["Books","Electronics","Furniture","Cycle / Vehicle","Appliances","Clothing","Other"]},
-  {k:"iPrice",label:"Kitne rupaye mein bechna hai? (Asking price ₹)", type:"number", req:1, ph:"₹"},
-  {k:"iCond", label:"Condition", type:"radio", req:1, opts:["New","Like new","Good","Fair"]},
-  {k:"iAge",  label:"Kitna purana hai? (Age of item)", type:"text", ph:"e.g. 1 year"},
-  {k:"iNego", label:"Bhav kam ho sakta hai? (Is the price negotiable?)", type:"radio", opts:["Yes","No"]},
-  {k:"iDesc", label:"Description", type:"textarea", ph:"Brand, size, any defects..."},
-  {k:"iWhere",label:"Cheez abhi kahan hai? (Item location)", type:"text", ph:"e.g. Hostel 3, Thatipur"},
-  {k:"iPhotos",label:"Photos ka Google Drive link", type:"url", ph:"https://drive.google.com/...", hint:"Upload photos to Google Drive, set sharing to 'Anyone with the link', then paste the link here."}
-];
-const S_HOUSE = [
-  {k:"hType", label:"Property type", type:"select", req:1, opts:["Room","Flat","PG","House"]},
-  {k:"hArea", label:"Area ya colony (Area or locality)", type:"text", req:1, ph:"e.g. Thatipur"},
-  {k:"hRent", label:"Kiraya per month (Monthly rent ₹)", type:"number", req:1, ph:"₹"},
-  {k:"hDeposit", label:"Security deposit (₹)", type:"number", ph:"₹"},
-  {k:"hDist", label:"MITS se kitni door? (Distance from MITS)", type:"text", ph:"e.g. 1.5 km"},
-  {k:"hFor",  label:"Kiske liye? (Suitable for)", type:"radio", opts:["Boys","Girls","Anyone","Family"]},
-  {k:"hMap",  label:"Google Maps location link or coordinates", type:"text", ph:"Paste a Google Maps link", hint:"Open Google Maps → long-press the place → Share → copy link. Helps students find rooms near them."},
-  {k:"hAmen", label:"Kya-kya milta hai? (Amenities)", type:"textarea", ph:"WiFi, cooler, attached bathroom, furniture..."},
-  {k:"hFrom", label:"Kab se khali? (Available from)", type:"text", ph:"e.g. Immediately / 1 Jan"},
-  {k:"hMin",  label:"Kam se kam kitne mahine? (Minimum stay)", type:"text", ph:"e.g. 6 months"},
-  {k:"hRules",label:"House rules", type:"textarea", ph:"Gate timing, visitors, etc."},
-  {k:"hPhotos",label:"Photos ka Google Drive link", type:"url", ph:"https://drive.google.com/...", hint:"Upload photos to Google Drive, set sharing to 'Anyone with the link', then paste the link here."}
-];
+        const FORM_ACTION =
+            "https://docs.google.com/forms/d/e/" +
+            FORM_ID +
+            "/formResponse";
 
-/* ============ Rendering ============ */
-const $ = s => document.querySelector(s);
-const form = $("#form");
-let step = 1;           // 1 = about you, 2 = details, 3 = review/submit
-const val = {};
+        const FORM_VIEW =
+            "https://docs.google.com/forms/d/e/" +
+            FORM_ID +
+            "/viewform";
 
-function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
-function fieldHTML(f){
-  const id="f_"+f.k, star=f.req?' <span class="req" aria-hidden="true">*</span>':"";
-  const v=val[f.k]||"";
-  let ctl="", wrapOpen='<div class="f" data-k="'+f.k+'">', wrapClose='</div>';
-  if(f.type==="radio"){
-    ctl='<div class="opts">'+f.opts.map((o,i)=>
-      '<label class="opt"><input type="radio" name="'+f.k+'" value="'+esc(o)+'"'+(v===o?" checked":"")+'> '+esc(o)+'</label>').join("")+'</div>';
-    return '<div class="f" data-k="'+f.k+'"><fieldset><legend>'+esc(f.label)+star+'</legend>'+ctl+
-      (f.hint?'<p class="hint">'+esc(f.hint)+'</p>':'')+'<p class="err">This is a required question</p></fieldset></div>';
-  }
-  if(f.type==="select"){
-    ctl='<select id="'+id+'" name="'+f.k+'"><option value="">Choose</option>'+f.opts.map(o=>'<option'+(v===o?" selected":"")+'>'+esc(o)+'</option>').join("")+'</select>';
-  } else if(f.type==="textarea"){
-    ctl='<textarea id="'+id+'" name="'+f.k+'" placeholder="'+esc(f.ph||"")+'">'+esc(v)+'</textarea>';
-  } else {
-    ctl='<input id="'+id+'" name="'+f.k+'" type="'+f.type+'" placeholder="'+esc(f.ph||"")+'" value="'+esc(v)+'"'+(f.type==="number"?' min="0" inputmode="numeric"':'')+(f.type==="tel"?' inputmode="tel" autocomplete="tel"':'')+(f.type==="email"?' autocomplete="email"':'')+'>';
-  }
-  return wrapOpen+'<label for="'+id+'">'+esc(f.label)+star+'</label>'+ctl+(f.hint?'<p class="hint">'+esc(f.hint)+'</p>':'')+'<p class="err">This is a required question</p>'+wrapClose;
-}
+        /* Google Form Entry IDs */
 
-function fieldsForStep(){
-  if(step===1) return S1;
-  return val.what===WHAT_HOUSE ? S_HOUSE : S_ITEM;
-}
+        const ENTRY = {
+            email: "",
+            name: "",
+            phone: "",
+            who: "",
+            what: "",
 
-function draw(){
-  document.querySelectorAll("#steps i").forEach((b,i)=>b.classList.toggle("on",i<step));
-  const fs = fieldsForStep();
-  const title = step===1 ? "About you" : (val.what===WHAT_HOUSE ? "Room / flat details" : "Item details");
-  form.innerHTML = '<h2>'+title+'</h2>'+fs.map(fieldHTML).join("")+
-    '<div class="row">'+(step>1?'<button class="btn" type="button" id="prev">Back</button>':'<span></span>')+
-    '<button class="btn primary" type="submit" id="next">'+(step===1?'Next':'Submit listing')+'</button></div>'+
-    (step===2?'<p class="hint">Never share passwords here. Your listing is shown after admin approval.</p>':'');
-  window.scrollTo({top:0,behavior:"smooth"});
-}
+            // Item Details
+            iName: "",
+            iCat: "",
+            iPrice: "",
+            iCond: "",
+            iAge: "",
+            iNego: "",
+            iDesc: "",
+            iWhere: "",
+            iPhotos: "",
 
-function collect(){
-  fieldsForStep().forEach(f=>{
-    if(f.type==="radio"){ const c=form.querySelector('input[name="'+f.k+'"]:checked'); val[f.k]=c?c.value:""; }
-    else { const e=form.elements[f.k]; val[f.k]=e?e.value.trim():""; }
-  });
-}
-function validate(){
-  let ok=true, first=null;
-  fieldsForStep().forEach(f=>{
-    const box=form.querySelector('.f[data-k="'+f.k+'"]');
-    let bad = f.req && !val[f.k];
-    if(!bad && val[f.k]){
-      if(f.k==="phone" && val.phone.replace(/\D/g,"").length<10) bad=true;
-      if(f.type==="email" && !/^\S+@\S+\.\S+$/.test(val[f.k])) bad=true;
-      if(f.type==="url" && !/^https?:\/\//i.test(val[f.k])) bad=true;
-    }
-    box.classList.toggle("bad",!!bad);
-    const er=box.querySelector(".err");
-    if(bad) er.textContent = val[f.k] ? "Please enter a valid value" : "This is a required question";
-    if(bad){ ok=false; first=first||box; }
-  });
-  if(first) first.scrollIntoView({behavior:"smooth",block:"center"});
-  return ok;
-}
+            // Property Details
+            hType: "",
+            hArea: "",
+            hRent: "",
+            hDeposit: "",
+            hDist: "",
+            hFor: "",
+            hMap: "",
+            hAmen: "",
+            hFrom: "",
+            hMin: "",
+            hRules: "",
+            hPhotos: ""
+        };
 
-/* ============ Submit to Google Forms ============ */
-function configured(){ return Object.values(ENTRY).every(x=>/^entry\.\d+$/.test(x)); }
 
-async function send(){
-  const data = new URLSearchParams();
-  const isHouse = val.what===WHAT_HOUSE;
-  const keys = ["email","name","phone","who","what"].concat(Object.keys(isHouse?{}:{}) );
-  S1.concat(isHouse?S_HOUSE:S_ITEM).forEach(f=>{ if(val[f.k]) data.append(ENTRY[f.k], val[f.k]); });
-  data.append("emailAddress", val.email);        // used if the form collects verified emails
-  const btn=$("#next"); btn.disabled=true; btn.textContent="Submitting...";
-  try{
-    await fetch(FORM_ACTION,{method:"POST",mode:"no-cors",body:data});
-    form.classList.add("hide"); $("#steps").classList.add("hide"); $("#done").classList.remove("hide");
-    window.scrollTo({top:0,behavior:"smooth"});
-  }catch(e){
-    btn.disabled=false; btn.textContent="Submit listing";
-    alert("Could not submit. Check your internet and try again.");
-  }
-}
+        /* ==========================================
+           FORM FIELD DEFINITIONS
+        ========================================== */
 
-form.addEventListener("submit",e=>{
-  e.preventDefault();
-  collect();
-  if(!validate()) return;
-  if(step===1){ step=2; draw(); return; }
-  if(!configured()){
-    $("#setup").classList.remove("hide");
-    $("#setup").innerHTML="<b>Setup needed:</b> the entry IDs in <code>ENTRY</code> are not filled yet, so this page cannot send data to the Google Form. Until then, use the <a href=\""+FORM_VIEW+"\" target=\"_blank\" rel=\"noopener\">Google Form directly</a>.";
-    $("#setup").scrollIntoView({behavior:"smooth",block:"center"});
-    return;
-  }
-  send();
-});
-form.addEventListener("click",e=>{
-  if(e.target.id==="prev"){ collect(); step=1; draw(); }
-});
-$("#again").addEventListener("click",()=>{
-  Object.keys(val).forEach(k=>delete val[k]);
-  step=1; $("#done").classList.add("hide"); form.classList.remove("hide"); $("#steps").classList.remove("hide"); draw();
-});
+        const WHO = [
+            "MITS student",
+            "Senior ya pass-out",
+            "PG ya makan owner",
+            "Dusra"
+        ];
 
-if(!configured()){
-  $("#setup").classList.remove("hide");
-  $("#setup").innerHTML="<b>Setup needed:</b> fill the <code>ENTRY</code> ids at the top of this file's script. Until then you can fill the form here, but submitting needs the ids.";
-}
-draw();
-</script>
+        const WHAT_ITEM = "Koi cheez bechni hai";
+        const WHAT_HOUSE = "Room, flat ya makan dena hai";
+
+
+        /* STEP 1: USER INFORMATION */
+
+        const S1 = [
+
+            {
+                k: "email",
+                label: "Email",
+                type: "email",
+                req: 1,
+                ph: "Your email"
+            },
+
+            {
+                k: "name",
+                label: "Aapka naam",
+                type: "text",
+                req: 1,
+                ph: "Your answer"
+            },
+
+            {
+                k: "phone",
+                label: "WhatsApp number",
+                type: "tel",
+                req: 1,
+                ph: "10-digit number",
+                hint: "Buyers will contact you on this number."
+            },
+
+            {
+                k: "who",
+                label: "Aap kaun ho?",
+                type: "radio",
+                req: 1,
+                opts: WHO
+            },
+
+            {
+                k: "what",
+                label: "Aap kya listing karna chahte ho?",
+                type: "radio",
+                req: 1,
+                opts: [WHAT_ITEM, WHAT_HOUSE]
+            }
+
+        ];
+
+
+        /* STEP 2A: ITEM LISTING */
+
+        const S_ITEM = [
+
+            {
+                k: "iName",
+                label: "Cheez ka naam",
+                type: "text",
+                req: 1,
+                ph: "e.g. Study table, Cycle, Drafter"
+            },
+
+            {
+                k: "iCat",
+                label: "Category",
+                type: "select",
+                req: 1,
+                opts: [
+                    "Books",
+                    "Electronics",
+                    "Furniture",
+                    "Cycle / Vehicle",
+                    "Appliances",
+                    "Clothing",
+                    "Other"
+                ]
+            },
+
+            {
+                k: "iPrice",
+                label: "Kitne rupaye mein bechna hai? (Asking price ₹)",
+                type: "number",
+                req: 1,
+                ph: "₹"
+            },
+
+            {
+                k: "iCond",
+                label: "Condition",
+                type: "radio",
+                req: 1,
+                opts: ["New", "Like new", "Good", "Fair"]
+            },
+
+            {
+                k: "iAge",
+                label: "Kitna purana hai? (Age of item)",
+                type: "text",
+                ph: "e.g. 1 year"
+            },
+
+            {
+                k: "iNego",
+                label: "Bhav kam ho sakta hai? (Is the price negotiable?)",
+                type: "radio",
+                opts: ["Yes", "No"]
+            },
+
+            {
+                k: "iDesc",
+                label: "Description",
+                type: "textarea",
+                ph: "Brand, size, any defects..."
+            },
+
+            {
+                k: "iWhere",
+                label: "Cheez abhi kahan hai? (Item location)",
+                type: "text",
+                ph: "e.g. Hostel 3, Thatipur"
+            },
+
+            {
+                k: "iPhotos",
+                label: "Photos ka Google Drive link",
+                type: "url",
+                ph: "https://drive.google.com/...",
+                hint: "Upload photos to Google Drive, set sharing to 'Anyone with the link', then paste the link here."
+            }
+
+        ];
+
+
+        /* STEP 2B: PROPERTY LISTING */
+
+        const S_HOUSE = [
+
+            {
+                k: "hType",
+                label: "Property type",
+                type: "select",
+                req: 1,
+                opts: ["Room", "Flat", "PG", "House"]
+            },
+
+            {
+                k: "hArea",
+                label: "Area ya colony (Area or locality)",
+                type: "text",
+                req: 1,
+                ph: "e.g. Thatipur"
+            },
+
+            {
+                k: "hRent",
+                label: "Kiraya per month (Monthly rent ₹)",
+                type: "number",
+                req: 1,
+                ph: "₹"
+            },
+
+            {
+                k: "hDeposit",
+                label: "Security deposit (₹)",
+                type: "number",
+                ph: "₹"
+            },
+
+            {
+                k: "hDist",
+                label: "MITS se kitni door? (Distance from MITS)",
+                type: "text",
+                ph: "e.g. 1.5 km"
+            },
+
+            {
+                k: "hFor",
+                label: "Kiske liye? (Suitable for)",
+                type: "radio",
+                opts: ["Boys", "Girls", "Anyone", "Family"]
+            },
+
+            {
+                k: "hMap",
+                label: "Google Maps location link or coordinates",
+                type: "text",
+                ph: "Paste a Google Maps link",
+                hint: "Open Google Maps → long-press the place → Share → copy link. Helps students find rooms near them."
+            },
+
+            {
+                k: "hAmen",
+                label: "Kya-kya milta hai? (Amenities)",
+                type: "textarea",
+                ph: "WiFi, cooler, attached bathroom, furniture..."
+            },
+
+            {
+                k: "hFrom",
+                label: "Kab se khali? (Available from)",
+                type: "text",
+                ph: "e.g. Immediately / 1 Jan"
+            },
+
+            {
+                k: "hMin",
+                label: "Kam se kam kitne mahine? (Minimum stay)",
+                type: "text",
+                ph: "e.g. 6 months"
+            },
+
+            {
+                k: "hRules",
+                label: "House rules",
+                type: "textarea",
+                ph: "Gate timing, visitors, etc."
+            },
+
+            {
+                k: "hPhotos",
+                label: "Photos ka Google Drive link",
+                type: "url",
+                ph: "https://drive.google.com/...",
+                hint: "Upload photos to Google Drive, set sharing to 'Anyone with the link', then paste the link here."
+            }
+
+        ];
+
+
+        /* ==========================================
+           FORM RENDERING AND STATE MANAGEMENT
+        ========================================== */
+
+        const $ = selector => document.querySelector(selector);
+
+        const form = $("#form");
+
+        let step = 1;
+
+        const val = {};
+
+
+        /* HTML Escaping */
+
+        function esc(text) {
+
+            return String(text).replace(/[&<>"]/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;"
+            })[char]);
+
+        }
+
+
+        /* Generate Individual Form Fields */
+
+        function fieldHTML(field) {
+
+            const id = "f_" + field.k;
+
+            const star = field.req
+                ? ' <span class="req" aria-hidden="true">*</span>'
+                : "";
+
+            const value = val[field.k] || "";
+
+            let control = "";
+
+            const wrapperOpen =
+                '<div class="f" data-k="' + field.k + '">';
+
+            const wrapperClose = "</div>";
+
+
+            /* Radio Button Fields */
+
+            if (field.type === "radio") {
+
+                control =
+                    '<div class="opts">' +
+
+                    field.opts.map(option =>
+
+                        '<label class="opt">' +
+                        '<input type="radio" name="' + field.k +
+                        '" value="' + esc(option) + '"' +
+
+                        (value === option ? " checked" : "") +
+
+                        '> ' + esc(option) +
+                        '</label>'
+
+                    ).join("") +
+
+                    '</div>';
+
+                return (
+
+                    '<div class="f" data-k="' + field.k + '">' +
+
+                    '<fieldset>' +
+
+                    '<legend>' +
+                    esc(field.label) +
+                    star +
+                    '</legend>' +
+
+                    control +
+
+                    (field.hint
+                        ? '<p class="hint">' + esc(field.hint) + '</p>'
+                        : '') +
+
+                    '<p class="err">This is a required question</p>' +
+
+                    '</fieldset>' +
+
+                    '</div>'
+
+                );
+
+            }
+
+
+            /* Dropdown Fields */
+
+            if (field.type === "select") {
+
+                control =
+                    '<select id="' + id + '" name="' + field.k + '">' +
+
+                    '<option value="">Choose</option>' +
+
+                    field.opts.map(option =>
+
+                        '<option' +
+                        (value === option ? " selected" : "") +
+                        '>' +
+                        esc(option) +
+                        '</option>'
+
+                    ).join("") +
+
+                    '</select>';
+
+            }
+
+
+            /* Textarea Fields */
+
+            else if (field.type === "textarea") {
+
+                control =
+                    '<textarea id="' + id +
+                    '" name="' + field.k +
+                    '" placeholder="' + esc(field.ph || "") +
+                    '">' + esc(value) +
+                    '</textarea>';
+
+            }
+
+
+            /* Standard Input Fields */
+
+            else {
+
+                control =
+                    '<input id="' + id +
+                    '" name="' + field.k +
+                    '" type="' + field.type +
+                    '" placeholder="' + esc(field.ph || "") +
+                    '" value="' + esc(value) + '"' +
+
+                    (field.type === "number"
+                        ? ' min="0" inputmode="numeric"'
+                        : '') +
+
+                    (field.type === "tel"
+                        ? ' inputmode="tel" autocomplete="tel"'
+                        : '') +
+
+                    (field.type === "email"
+                        ? ' autocomplete="email"'
+                        : '') +
+
+                    '>';
+
+            }
+
+
+            return (
+
+                wrapperOpen +
+
+                '<label for="' + id + '">' +
+                esc(field.label) +
+                star +
+                '</label>' +
+
+                control +
+
+                (field.hint
+                    ? '<p class="hint">' + esc(field.hint) + '</p>'
+                    : '') +
+
+                '<p class="err">This is a required question</p>' +
+
+                wrapperClose
+
+            );
+
+        }
+
+
+        /* Determine Which Fields To Display */
+
+        function fieldsForStep() {
+
+            if (step === 1) {
+                return S1;
+            }
+
+            return val.what === WHAT_HOUSE
+                ? S_HOUSE
+                : S_ITEM;
+
+        }
+
+
+        /* Render Form According To Current Step */
+
+        function draw() {
+
+            document.querySelectorAll("#steps i").forEach((bar, index) => {
+
+                bar.classList.toggle("on", index < step);
+
+            });
+
+
+            const fields = fieldsForStep();
+
+            const title = step === 1
+                ? "About you"
+                : (
+                    val.what === WHAT_HOUSE
+                        ? "Room / flat details"
+                        : "Item details"
+                );
+
+
+            form.innerHTML =
+
+                '<h2>' + title + '</h2>' +
+
+                fields.map(fieldHTML).join("") +
+
+                '<div class="row">' +
+
+                (step > 1
+                    ? '<button class="btn" type="button" id="prev">Back</button>'
+                    : '<span></span>') +
+
+                '<button class="btn primary" type="submit" id="next">' +
+
+                (step === 1 ? "Next" : "Submit listing") +
+
+                '</button>' +
+
+                '</div>' +
+
+                (step === 2
+                    ? '<p class="hint">Never share passwords here. Your listing is shown after admin approval.</p>'
+                    : '');
+
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        /* Collect Form Values */
+
+        function collect() {
+
+            fieldsForStep().forEach(field => {
+
+                if (field.type === "radio") {
+
+                    const selected = form.querySelector(
+                        'input[name="' + field.k + '"]:checked'
+                    );
+
+                    val[field.k] = selected
+                        ? selected.value
+                        : "";
+
+                }
+
+                else {
+
+                    const element = form.elements[field.k];
+
+                    val[field.k] = element
+                        ? element.value.trim()
+                        : "";
+
+                }
+
+            });
+
+        }
+
+
+        /* ==========================================
+           FORM VALIDATION
+        ========================================== */
+
+        function validate() {
+
+            let valid = true;
+
+            let firstInvalid = null;
+
+
+            fieldsForStep().forEach(field => {
+
+                const box = form.querySelector(
+                    '.f[data-k="' + field.k + '"]'
+                );
+
+
+                let invalid = field.req && !val[field.k];
+
+
+                if (!invalid && val[field.k]) {
+
+                    // Phone Number Validation
+                    if (
+                        field.k === "phone" &&
+                        val.phone.replace(/\D/g, "").length < 10
+                    ) {
+                        invalid = true;
+                    }
+
+
+                    // Email Validation
+                    if (
+                        field.type === "email" &&
+                        !/^\S+@\S+\.\S+$/.test(val[field.k])
+                    ) {
+                        invalid = true;
+                    }
+
+
+                    // URL Validation
+                    if (
+                        field.type === "url" &&
+                        !/^https?:\/\//i.test(val[field.k])
+                    ) {
+                        invalid = true;
+                    }
+
+                }
+
+
+                box.classList.toggle("bad", !!invalid);
+
+
+                const error = box.querySelector(".err");
+
+
+                if (invalid) {
+
+                    error.textContent = val[field.k]
+                        ? "Please enter a valid value"
+                        : "This is a required question";
+
+                }
+
+
+                if (invalid) {
+
+                    valid = false;
+
+                    firstInvalid = firstInvalid || box;
+
+                }
+
+            });
+
+
+            if (firstInvalid) {
+
+                firstInvalid.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }
+
+
+            return valid;
+
+        }
+
+
+        /* ==========================================
+           GOOGLE FORMS SUBMISSION
+        ========================================== */
+
+        /* Verify Whether All Entry IDs Are Configured */
+
+        function configured() {
+
+            return Object.values(ENTRY).every(value =>
+                /^entry\.\d+$/.test(value)
+            );
+
+        }
+
+
+        /* Submit Listing Data To Google Forms */
+
+        async function send() {
+
+            const data = new URLSearchParams();
+
+            const isHouse = val.what === WHAT_HOUSE;
+
+
+            S1.concat(isHouse ? S_HOUSE : S_ITEM).forEach(field => {
+
+                if (val[field.k]) {
+
+                    data.append(ENTRY[field.k], val[field.k]);
+
+                }
+
+            });
+
+
+            // Email field for Google Forms
+            data.append("emailAddress", val.email);
+
+
+            const button = $("#next");
+
+            button.disabled = true;
+
+            button.textContent = "Submitting...";
+
+
+            try {
+
+                await fetch(FORM_ACTION, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: data
+                });
+
+
+                form.classList.add("hide");
+
+                $("#steps").classList.add("hide");
+
+                $("#done").classList.remove("hide");
+
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            }
+
+            catch (error) {
+
+                button.disabled = false;
+
+                button.textContent = "Submit listing";
+
+                alert(
+                    "Could not submit. Check your internet and try again."
+                );
+
+            }
+
+        }
+
+
+        /* ==========================================
+           FORM EVENT LISTENERS
+        ========================================== */
+
+
+        /* Handle Form Submission */
+
+        form.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            collect();
+
+
+            if (!validate()) {
+                return;
+            }
+
+
+            // Move From Step 1 To Step 2
+            if (step === 1) {
+
+                step = 2;
+
+                draw();
+
+                return;
+
+            }
+
+
+            // Check Google Forms Configuration
+            if (!configured()) {
+
+                $("#setup").classList.remove("hide");
+
+
+                $("#setup").innerHTML =
+
+                    "<b>Setup needed:</b> the entry IDs in " +
+                    "<code>ENTRY</code> are not filled yet, so this page " +
+                    "cannot send data to the Google Form. Until then, use " +
+
+                    '<a href="' + FORM_VIEW +
+                    '" target="_blank" rel="noopener">' +
+                    "Google Form directly</a>.";
+
+
+                $("#setup").scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+                return;
+
+            }
+
+
+            send();
+
+        });
+
+
+        /* Handle Previous Step Navigation */
+
+        form.addEventListener("click", event => {
+
+            if (event.target.id === "prev") {
+
+                collect();
+
+                step = 1;
+
+                draw();
+
+            }
+
+        });
+
+
+        /* Reset Form For Another Listing */
+
+        $("#again").addEventListener("click", () => {
+
+            Object.keys(val).forEach(key => {
+
+                delete val[key];
+
+            });
+
+
+            step = 1;
+
+
+            $("#done").classList.add("hide");
+
+            form.classList.remove("hide");
+
+            $("#steps").classList.remove("hide");
+
+
+            draw();
+
+        });
+
+
+        /* ==========================================
+           INITIAL PAGE SETUP
+        ========================================== */
+
+        if (!configured()) {
+
+            $("#setup").classList.remove("hide");
+
+
+            $("#setup").innerHTML =
+
+                "<b>Setup needed:</b> fill the " +
+                "<code>ENTRY</code> IDs at the top of this file's script. " +
+                "Until then you can fill the form here, but submitting " +
+                "needs the IDs.";
+
+        }
+
+
+        // Display The Initial Form
+        draw();
+
+    </script>
+
 </body>
 </html>
