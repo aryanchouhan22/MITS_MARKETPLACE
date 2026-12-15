@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../../lib/supabase'
 
-type Profile = { display_name: string; role: string; account_status: string }
+type Profile = { display_name: string; role: string; account_status: string; name_confirmed: boolean }
 
 type AuthState = {
   session: Session | null
@@ -53,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const [profileRes, eligibleRes] = await Promise.all([
         supabase
           .from('profiles')
-          .select('display_name, role, account_status')
+          .select('display_name, role, account_status, name_confirmed')
           .eq('id', session.user.id)
           .maybeSingle(),
         supabase.rpc('is_eligible'),
