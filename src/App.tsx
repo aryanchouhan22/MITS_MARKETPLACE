@@ -10,6 +10,9 @@ import MyListings from './pages/MyListings'
 import EditListing from './pages/EditListing'
 import Inbox from './pages/Inbox'
 import Chat from './pages/Chat'
+import Admin from './pages/Admin'
+import About from './pages/About'
+import Privacy from './pages/Privacy'
 
 export default function App() {
   return (
@@ -20,11 +23,14 @@ export default function App() {
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
               <Route path="/products/:id" element={<ProductDetails />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/privacy" element={<Privacy />} />
               <Route path="/sell" element={<RequireStudent><Sell /></RequireStudent>} />
               <Route path="/my-listings" element={<RequireStudent><MyListings /></RequireStudent>} />
               <Route path="/edit/:id" element={<RequireStudent><EditListing /></RequireStudent>} />
               <Route path="/inbox" element={<RequireStudent><Inbox /></RequireStudent>} />
               <Route path="/chat/:id" element={<RequireStudent><Chat /></RequireStudent>} />
+              <Route path="/admin" element={<RequireStudent><Admin /></RequireStudent>} />
               <Route path="*" element={<p>Page not found.</p>} />
             </Route>
           </Routes>

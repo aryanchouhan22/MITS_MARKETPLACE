@@ -7,13 +7,13 @@ export default function Layout() {
   const { unreadTotal } = useChat()
 
   return (
-    <div className="min-h-screen bg-white text-gray-900">
+    <div className="flex min-h-screen flex-col bg-white text-gray-900">
       <header className="border-b">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 p-4">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 p-4">
           <Link to="/" className="text-xl font-bold">
             MITS Marketplace
           </Link>
-          <nav className="flex items-center gap-3 text-sm">
+          <nav className="flex flex-wrap items-center gap-2 text-sm">
             <Link to="/sell" className="rounded bg-blue-600 px-3 py-1.5 text-white">
               Sell
             </Link>
@@ -31,6 +31,11 @@ export default function Layout() {
                   <Link to="/my-listings" className="rounded border px-3 py-1.5">
                     My listings
                   </Link>
+                  {profile?.role === 'admin' && (
+                    <Link to="/admin" className="rounded border px-3 py-1.5">
+                      Admin
+                    </Link>
+                  )}
                   <span className="hidden sm:inline">{profile?.display_name}</span>
                   <button onClick={signOut} className="rounded border px-3 py-1.5">
                     Sign out
@@ -44,10 +49,16 @@ export default function Layout() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl p-4">
+      <main className="mx-auto w-full max-w-5xl flex-1 p-4">
         {authError && <p className="mb-4 rounded bg-red-100 p-3 text-red-800">{authError}</p>}
         <Outlet />
       </main>
+      <footer className="border-t">
+        <div className="mx-auto flex max-w-5xl gap-4 p-4 text-sm text-gray-600">
+          <Link to="/about">About and safety</Link>
+          <Link to="/privacy">Privacy</Link>
+        </div>
+      </footer>
     </div>
   )
 }
