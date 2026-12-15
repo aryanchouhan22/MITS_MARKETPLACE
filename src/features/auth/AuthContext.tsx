@@ -29,6 +29,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [eligible, setEligible] = useState(false)
   const [loading, setLoading] = useState(true)
   const [authError, setAuthError] = useState<string | null>(() => readUrlError())
+  useEffect(() => {
+  if (authError) window.history.replaceState({}, '', window.location.pathname)
+}, [authError])
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -74,7 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: window.location.origin,
+        redirectTo: window.location.origin + window.location.pathname,
         queryParams: { hd: 'mitsgwl.ac.in', prompt: 'select_account' },
       },
     })
