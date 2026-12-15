@@ -18,6 +18,9 @@ export default function Layout() {
             {!loading &&
               (session ? (
                 <>
+                  <Link to="/my-listings" className="rounded border px-3 py-1.5">
+                    My listings
+                  </Link>
                   <span className="hidden sm:inline">{profile?.display_name}</span>
                   <button onClick={signOut} className="rounded border px-3 py-1.5">
                     Sign out
