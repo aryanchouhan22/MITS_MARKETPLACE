@@ -1,8 +1,10 @@
 import { Link, Outlet } from 'react-router-dom'
 import { useAuth } from '../features/auth/AuthContext'
+import { useChat } from '../features/chat/ChatContext'
 
 export default function Layout() {
   const { session, profile, loading, authError, signInWithGoogle, signOut } = useAuth()
+  const { unreadTotal } = useChat()
 
   return (
     <div className="min-h-screen bg-white text-gray-900">
@@ -18,6 +20,14 @@ export default function Layout() {
             {!loading &&
               (session ? (
                 <>
+                  <Link to="/inbox" className="rounded border px-3 py-1.5">
+                    Inbox
+                    {unreadTotal > 0 && (
+                      <span className="ml-1 rounded-full bg-blue-600 px-1.5 text-xs text-white">
+                        {unreadTotal}
+                      </span>
+                    )}
+                  </Link>
                   <Link to="/my-listings" className="rounded border px-3 py-1.5">
                     My listings
                   </Link>
