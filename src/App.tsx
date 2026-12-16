@@ -13,6 +13,7 @@ import Chat from './pages/Chat'
 import Admin from './pages/Admin'
 import About from './pages/About'
 import Privacy from './pages/Privacy'
+import Account from './pages/Account'
 
 export default function App() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
               <Route path="/inbox" element={<RequireStudent><Inbox /></RequireStudent>} />
               <Route path="/chat/:id" element={<RequireStudent><Chat /></RequireStudent>} />
               <Route path="/admin" element={<RequireStudent><Admin /></RequireStudent>} />
+              <Route path="/account" element={<RequireStudent><Account /></RequireStudent>} />
               <Route path="*" element={<p>Page not found.</p>} />
             </Route>
           </Routes>

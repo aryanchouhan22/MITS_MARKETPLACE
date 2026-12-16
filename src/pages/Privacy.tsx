@@ -45,7 +45,13 @@ export default function Privacy() {
 
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">Deleting your data</h2>
-        <p>To delete your account or ask a question about your data, contact {SUPPORT_CONTACT}.</p>
+        <p>
+          Open Account and choose Delete my account. Your listings and photos are removed, your chats are closed,
+          and your name and email in our records are replaced with "Deleted user". Messages you already sent
+          remain visible to the other person in the chat. Reports and moderation records about you may be kept.
+          Your Google sign-in record is removed by an admin within 7 days. If you cannot delete your account, or
+          have a question, contact {SUPPORT_CONTACT}.
+        </p>
       </section>
     </div>
   )

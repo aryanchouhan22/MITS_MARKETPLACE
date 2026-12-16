@@ -36,7 +36,9 @@ export default function Layout() {
                       Admin
                     </Link>
                   )}
-                  <span className="hidden sm:inline">{profile?.display_name}</span>
+                  <Link to="/account" className="hidden underline sm:inline">
+                     {profile?.display_name}
+                  </Link>
                   <button onClick={signOut} className="rounded border px-3 py-1.5">
                     Sign out
                   </button>
