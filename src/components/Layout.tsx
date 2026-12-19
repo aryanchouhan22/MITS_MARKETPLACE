@@ -1,10 +1,14 @@
 import { Link, Outlet } from 'react-router-dom'
 import { useAuth } from '../features/auth/AuthContext'
 import { useChat } from '../features/chat/ChatContext'
+import { useEffect } from 'react'
 
 export default function Layout() {
   const { session, profile, loading, authError, signInWithGoogle, signOut } = useAuth()
   const { unreadTotal } = useChat()
+useEffect(() => {
+  document.title = unreadTotal > 0 ? `(${unreadTotal}) MITS Marketplace` : 'MITS Marketplace'
+}, [unreadTotal])
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-gray-900">
