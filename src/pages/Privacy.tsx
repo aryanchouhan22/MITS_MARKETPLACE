@@ -21,6 +21,10 @@ export default function Privacy() {
           <li>Anyone can see active and sold listings, their photos and the seller's display name.</li>
           <li>Only the two people in a chat can read it.</li>
           <li>
+           Saved report excerpts are deleted 90 days after the report is closed. Chats that never had a message are
+           removed after 30 days.
+         </li>
+          <li>
             If someone reports a chat or message, admins can read the reported message and a few messages before
             it. Admins do not browse chats otherwise.
           </li>
