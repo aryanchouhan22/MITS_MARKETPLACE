@@ -14,30 +14,33 @@ import Admin from './pages/Admin'
 import About from './pages/About'
 import Privacy from './pages/Privacy'
 import Account from './pages/Account'
+import { I18nProvider } from './lib/i18n'
 
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <ChatProvider>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<Home />} />
-              <Route path="/products/:id" element={<ProductDetails />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/sell" element={<RequireStudent><Sell /></RequireStudent>} />
-              <Route path="/my-listings" element={<RequireStudent><MyListings /></RequireStudent>} />
-              <Route path="/edit/:id" element={<RequireStudent><EditListing /></RequireStudent>} />
-              <Route path="/inbox" element={<RequireStudent><Inbox /></RequireStudent>} />
-              <Route path="/chat/:id" element={<RequireStudent><Chat /></RequireStudent>} />
-              <Route path="/admin" element={<RequireStudent><Admin /></RequireStudent>} />
-              <Route path="/account" element={<RequireStudent><Account /></RequireStudent>} />
-              <Route path="*" element={<p>Page not found.</p>} />
-            </Route>
-          </Routes>
-        </ChatProvider>
-      </AuthProvider>
+      <I18nProvider>
+        <AuthProvider>
+          <ChatProvider>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/products/:id" element={<ProductDetails />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/sell" element={<RequireStudent><Sell /></RequireStudent>} />
+                <Route path="/my-listings" element={<RequireStudent><MyListings /></RequireStudent>} />
+                <Route path="/edit/:id" element={<RequireStudent><EditListing /></RequireStudent>} />
+                <Route path="/inbox" element={<RequireStudent><Inbox /></RequireStudent>} />
+                <Route path="/chat/:id" element={<RequireStudent><Chat /></RequireStudent>} />
+                <Route path="/admin" element={<RequireStudent><Admin /></RequireStudent>} />
+                <Route path="/account" element={<RequireStudent><Account /></RequireStudent>} />
+                <Route path="*" element={<p>Page not found.</p>} />
+              </Route>
+            </Routes>
+          </ChatProvider>
+        </AuthProvider>
+      </I18nProvider>
     </BrowserRouter>
   )
 }
