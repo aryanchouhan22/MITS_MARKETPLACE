@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../features/auth/AuthContext'
 import { CONDITIONS, errMessage } from '../lib/format'
+import { useToast } from '../components/Toast'
 import type { Category } from '../types'
 
 type Form = {
@@ -18,6 +19,7 @@ export default function EditListing() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { session } = useAuth()
+  const { toast } = useToast()
   const [categories, setCategories] = useState<Category[]>([])
   const [form, setForm] = useState<Form | null>(null)
   const [loading, setLoading] = useState(true)
@@ -91,87 +93,108 @@ export default function EditListing() {
       setSaving(false)
       return
     }
+    toast('Changes saved')
     navigate(`/products/${id}`)
   }
 
-  if (loading) return <p>Loading...</p>
+  if (loading) return <p className="py-10 text-center text-sm" style={{ color: 'var(--ink2)' }}>Loading...</p>
   if (!form)
     return (
-      <p>
-        This listing was not found or can no longer be edited.{' '}
-        <Link to="/my-listings" className="text-blue-700">
+      <div className="py-14 text-center">
+        <p className="font-display text-lg font-bold">This listing was not found or can no longer be edited.</p>
+        <Link to="/my-listings" className="btn-ghost mt-4 h-10 px-4 text-sm">
           Back to my listings
         </Link>
-      </p>
+      </div>
     )
 
   return (
-    <div className="mx-auto max-w-lg space-y-4">
-      <h1 className="text-2xl font-bold">Edit listing</h1>
-      <input
-        value={form.title}
-        onChange={(e) => set('title', e.target.value)}
-        maxLength={100}
-        className="w-full rounded border px-3 py-2"
-      />
-      <textarea
-        value={form.description}
-        onChange={(e) => set('description', e.target.value)}
-        maxLength={2000}
-        rows={5}
-        className="w-full rounded border px-3 py-2"
-      />
-      <input
-        value={form.price}
-        onChange={(e) => set('price', e.target.value)}
-        type="number"
-        min="0"
-        className="w-full rounded border px-3 py-2"
-      />
-      <div className="flex gap-2">
-        <select
-          value={form.categoryId}
-          onChange={(e) => set('categoryId', e.target.value)}
-          className="flex-1 rounded border px-3 py-2"
-        >
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
-        <select
-          value={form.condition}
-          onChange={(e) => set('condition', e.target.value)}
-          className="flex-1 rounded border px-3 py-2"
-        >
-          {CONDITIONS.map((c) => (
-            <option key={c.value} value={c.value}>
-              {c.label}
-            </option>
-          ))}
-        </select>
-      </div>
-      <input
-        value={form.areaLabel}
-        onChange={(e) => set('areaLabel', e.target.value)}
-        maxLength={60}
-        placeholder="General area (optional)"
-        className="w-full rounded border px-3 py-2"
-      />
-      <p className="text-sm text-gray-500">Photos can't be changed after publishing yet.</p>
-      {error && <p className="rounded bg-red-100 p-2 text-red-800">{error}</p>}
-      <div className="flex gap-2">
-        <button
-          onClick={save}
-          disabled={saving}
-          className="flex-1 rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
-        >
-          {saving ? 'Saving...' : 'Save changes'}
-        </button>
-        <Link to="/my-listings" className="rounded border px-4 py-2">
-          Cancel
-        </Link>
+    <div className="mx-auto max-w-2xl space-y-5 pt-2">
+      <h1 className="font-display text-3xl font-extrabold">Edit listing</h1>
+      <div className="surface-card space-y-4 p-5 md:p-6">
+        <div>
+          <label className="mb-1.5 block text-sm font-semibold">Title</label>
+          <input
+            value={form.title}
+            onChange={(e) => set('title', e.target.value)}
+            maxLength={100}
+            className="field-input"
+          />
+        </div>
+        <div>
+          <label className="mb-1.5 block text-sm font-semibold">Description</label>
+          <textarea
+            value={form.description}
+            onChange={(e) => set('description', e.target.value)}
+            maxLength={2000}
+            rows={5}
+            className="field-input"
+          />
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold">Price (₹)</label>
+            <input
+              value={form.price}
+              onChange={(e) => set('price', e.target.value)}
+              type="number"
+              min="0"
+              className="field-input"
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold">General area (optional)</label>
+            <input
+              value={form.areaLabel}
+              onChange={(e) => set('areaLabel', e.target.value)}
+              maxLength={60}
+              placeholder="e.g. Hostel 3"
+              className="field-input"
+            />
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold">Category</label>
+            <select
+              value={form.categoryId}
+              onChange={(e) => set('categoryId', e.target.value)}
+              className="field-input"
+            >
+              {categories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold">Condition</label>
+            <select
+              value={form.condition}
+              onChange={(e) => set('condition', e.target.value)}
+              className="field-input"
+            >
+              {CONDITIONS.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <p className="text-xs" style={{ color: 'var(--ink2)' }}>
+          Photos can&apos;t be changed after publishing yet.
+        </p>
+        {error && <p className="alert-error">{error}</p>}
+        <div className="flex gap-3 pt-1">
+          <button onClick={save} disabled={saving} className="btn-primary h-11 flex-1 text-sm">
+            {saving ? 'Saving...' : 'Save changes'}
+          </button>
+          <Link to="/my-listings" className="btn-ghost h-11 px-5 text-sm">
+            Cancel
+          </Link>
+        </div>
       </div>
     </div>
   )

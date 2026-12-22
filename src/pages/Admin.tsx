@@ -97,44 +97,52 @@ export default function Admin() {
     else void load()
   }
 
-  if (loading) return <p>Loading...</p>
-  if (profile?.role !== 'admin') return <p>You do not have access to this page.</p>
+  if (loading) return <p className="py-10 text-center text-sm" style={{ color: 'var(--ink2)' }}>Loading...</p>
+  if (profile?.role !== 'admin') return <p className="py-10 text-center font-semibold">You do not have access to this page.</p>
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Admin</h1>
+    <div className="mx-auto max-w-4xl space-y-5 pt-2">
+      <h1 className="font-display text-3xl font-extrabold">Admin</h1>
       <div className="flex flex-wrap gap-2">
-        {TABS.map((t) => (
-          <button
-            key={t.key}
-            onClick={() => setTab(t.key)}
-            className={`rounded border px-3 py-1.5 text-sm ${tab === t.key ? 'bg-gray-900 text-white' : ''}`}
-          >
-            {t.label}
-          </button>
-        ))}
+        {TABS.map((t) => {
+          const active = tab === t.key
+          return (
+            <button
+              key={t.key}
+              onClick={() => setTab(t.key)}
+              className="h-9 rounded-full border px-4 text-sm font-semibold transition-colors"
+              style={
+                active
+                  ? { backgroundColor: 'var(--ink)', color: 'var(--bg)', borderColor: 'var(--ink)' }
+                  : { backgroundColor: 'var(--card)', color: 'var(--ink)', borderColor: 'var(--line)' }
+              }
+            >
+              {t.label}
+            </button>
+          )
+        })}
       </div>
 
-      {error && <p className="rounded bg-red-100 p-3 text-red-800">{error}</p>}
-      {busy && <p className="text-sm">Loading...</p>}
+      {error && <p className="alert-error">{error}</p>}
+      {busy && <p className="text-sm" style={{ color: 'var(--ink2)' }}>Loading...</p>}
 
       {(tab === 'open' || tab === 'resolved') && (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {!busy && reports.length === 0 && (
-            <p className="py-8 text-center text-gray-500">
+            <p className="surface-card py-10 text-center text-sm" style={{ color: 'var(--ink2)' }}>
               {tab === 'open' ? 'No open reports.' : 'No resolved reports yet.'}
             </p>
           )}
           {reports.map((r) => (
-            <div key={r.id} className="rounded border p-3">
+            <div key={r.id} className="surface-card p-4">
               <button
                 onClick={() => setSelected(selected === r.id ? null : r.id)}
                 className="flex w-full items-center justify-between gap-2 text-left"
               >
-                <span className="font-medium">
+                <span className="font-bold">
                   {r.target_type} · {r.reason.replace('_', ' ')}
                 </span>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs" style={{ color: 'var(--ink2)' }}>
                   {r.status} · {new Date(r.created_at).toLocaleString('en-IN')}
                 </span>
               </button>
@@ -145,16 +153,18 @@ export default function Admin() {
       )}
 
       {tab === 'suspended' && (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {!busy && suspended.length === 0 && (
-            <p className="py-8 text-center text-gray-500">No suspended users.</p>
+            <p className="surface-card py-10 text-center text-sm" style={{ color: 'var(--ink2)' }}>
+              No suspended users.
+            </p>
           )}
           {suspended.map((u) => (
-            <div key={u.id} className="flex items-center justify-between rounded border p-3">
-              <span>
+            <div key={u.id} className="surface-card flex flex-wrap items-center justify-between gap-3 p-4">
+              <span className="font-medium">
                 {u.display_name} ({u.email})
               </span>
-              <button onClick={() => reactivate(u)} className="rounded border px-3 py-1 text-sm">
+              <button onClick={() => reactivate(u)} className="btn-ghost h-9 px-3.5 text-xs">
                 Reactivate
               </button>
             </div>
@@ -163,15 +173,21 @@ export default function Admin() {
       )}
 
       {tab === 'log' && (
-        <div className="space-y-2">
-          {!busy && log.length === 0 && <p className="py-8 text-center text-gray-500">No actions yet.</p>}
+        <div className="space-y-2.5">
+          {!busy && log.length === 0 && (
+            <p className="surface-card py-10 text-center text-sm" style={{ color: 'var(--ink2)' }}>
+              No actions yet.
+            </p>
+          )}
           {log.map((l) => (
-            <div key={l.id} className="rounded border p-3 text-sm">
+            <div key={l.id} className="surface-card space-y-1 p-4 text-sm">
               <p>
-                <span className="font-medium">{adminNames[l.admin_id] ?? 'Admin'}</span>: {l.action} ({l.target_type})
+                <span className="font-bold">{adminNames[l.admin_id] ?? 'Admin'}</span>: {l.action} ({l.target_type})
               </p>
-              <p className="text-gray-700">{l.reason}</p>
-              <p className="text-xs text-gray-500">{new Date(l.created_at).toLocaleString('en-IN')}</p>
+              <p style={{ color: 'var(--ink2)' }}>{l.reason}</p>
+              <p className="text-xs" style={{ color: 'var(--ink2)' }}>
+                {new Date(l.created_at).toLocaleString('en-IN')}
+              </p>
             </div>
           ))}
         </div>

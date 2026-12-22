@@ -43,45 +43,67 @@ export default function Account() {
   }
 
   return (
-    <div className="mx-auto max-w-lg space-y-8">
-      <h1 className="text-2xl font-bold">Account</h1>
+    <div className="mx-auto max-w-xl space-y-6 pt-2">
+      <div className="flex items-center gap-3.5">
+        <span
+          className="font-display grid size-14 place-items-center rounded-full text-2xl font-extrabold"
+          style={{ backgroundColor: '#ffe9a8', color: '#0e1330' }}
+        >
+          {(profile?.display_name?.[0] || 'S').toUpperCase()}
+        </span>
+        <div>
+          <h1 className="font-display text-3xl font-extrabold">Account</h1>
+          <p className="text-sm" style={{ color: 'var(--ink2)' }}>
+            {profile?.display_name}
+          </p>
+        </div>
+      </div>
 
-      <section className="space-y-2">
-        <h2 className="text-lg font-semibold">Display name</h2>
+      <section className="surface-card space-y-3 p-5">
+        <h2 className="font-display text-xl font-bold">Display name</h2>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={50}
-          className="w-full rounded border px-3 py-2"
+          className="field-input"
         />
-        {nameMsg && <p className="rounded bg-red-100 p-2 text-red-800">{nameMsg}</p>}
+        {nameMsg && <p className="alert-error">{nameMsg}</p>}
         <button
           onClick={saveName}
           disabled={nameBusy || name.trim().length < 2 || name.trim() === profile?.display_name}
-          className="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+          className="btn-primary h-10 px-5 text-sm"
         >
           {nameBusy ? 'Saving...' : 'Save name'}
         </button>
       </section>
 
-      <section className="space-y-2 rounded border border-red-300 p-4">
-        <h2 className="text-lg font-semibold text-red-700">Delete my account</h2>
-        <p className="text-sm">
+      <section
+        className="space-y-3 rounded-2xl border p-5"
+        style={{
+          borderColor: 'color-mix(in srgb, var(--danger) 40%, transparent)',
+          backgroundColor: 'var(--card)',
+        }}
+      >
+        <h2 className="font-display text-xl font-bold" style={{ color: 'var(--danger-ink)' }}>
+          Delete my account
+        </h2>
+        <p className="text-sm" style={{ color: 'var(--ink2)' }}>
           This removes your listings and photos, closes your chats and erases your name and email from our
-          records. Messages you already sent stay visible to the other person as "Deleted user". It cannot be
+          records. Messages you already sent stay visible to the other person as &quot;Deleted user&quot;. It cannot be
           undone.
         </p>
-        <p className="text-sm">Type DELETE to confirm.</p>
+        <p className="text-sm font-semibold">Type DELETE to confirm.</p>
         <input
           value={confirmText}
           onChange={(e) => setConfirmText(e.target.value)}
-          className="w-full rounded border px-3 py-2"
+          placeholder="DELETE"
+          className="field-input"
         />
-        {delError && <p className="rounded bg-red-100 p-2 text-red-800">{delError}</p>}
+        {delError && <p className="alert-error">{delError}</p>}
         <button
           onClick={deleteAccount}
           disabled={delBusy || confirmText !== 'DELETE'}
-          className="rounded bg-red-600 px-4 py-2 text-white disabled:opacity-50"
+          className="h-10 rounded-xl bg-red-600 px-5 text-sm font-bold text-white transition-opacity hover:bg-red-700 disabled:opacity-50"
         >
           {delBusy ? 'Deleting...' : 'Delete my account'}
         </button>

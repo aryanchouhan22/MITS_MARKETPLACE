@@ -19,9 +19,9 @@ export default function NameSetup() {
   }
 
   return (
-    <div className="mt-4 space-y-3">
-      <h2 className="text-xl font-semibold">Choose your display name</h2>
-      <p className="text-sm opacity-80">
+    <div className="surface-card mx-auto mt-10 max-w-md space-y-4 p-6">
+      <h2 className="font-display text-2xl font-extrabold">Choose your display name</h2>
+      <p className="text-sm" style={{ color: 'var(--ink2)' }}>
         Other students will see this name on your listings and chats. Use your name only, with no
         enrollment number or email.
       </p>
@@ -30,13 +30,13 @@ export default function NameSetup() {
         onChange={(e) => setName(e.target.value)}
         maxLength={50}
         placeholder="e.g. Aryan C."
-        className="w-full rounded border px-3 py-2 text-black"
+        className="field-input"
       />
-      {error && <p className="rounded bg-red-100 p-2 text-red-800">{error}</p>}
+      {error && <p className="alert-error">{error}</p>}
       <button
         onClick={save}
         disabled={saving || name.trim().length < 2}
-        className="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+        className="btn-primary h-11 w-full text-sm"
       >
         {saving ? 'Saving...' : 'Save name'}
       </button>

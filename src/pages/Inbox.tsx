@@ -1,42 +1,29 @@
-import { Link } from 'react-router-dom'
-import { useChat } from '../features/chat/ChatContext'
+import { MessageCircle } from 'lucide-react'
+import ConversationList from '../features/chat/ConversationList'
+import { useI18n } from '../lib/i18n'
 
 export default function Inbox() {
-  const { inbox, loaded } = useChat()
-  const rows = inbox.filter((r) => r.last_message_at)
+  const { t } = useI18n()
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
-      <h1 className="text-2xl font-bold">Inbox</h1>
-      {!loaded && <p>Loading...</p>}
-      {loaded && rows.length === 0 && (
-        <p className="py-10 text-center text-gray-500">No conversations yet.</p>
-      )}
-      <div className="space-y-2">
-        {rows.map((r) => (
-          <Link
-            key={r.conversation_id}
-            to={`/chat/${r.conversation_id}`}
-            className="block rounded border p-3 hover:bg-gray-50"
+    <div
+      className="grid h-[calc(100dvh-195px)] min-h-[440px] overflow-hidden rounded-[22px] border md:h-[calc(100dvh-165px)] md:grid-cols-[330px_1fr]"
+      style={{ backgroundColor: 'var(--card)', borderColor: 'var(--line)' }}
+    >
+      <ConversationList />
+      <div className="hidden place-items-center p-8 text-center md:grid">
+        <div className="max-w-xs space-y-2">
+          <span
+            className="mx-auto grid size-14 place-items-center rounded-2xl"
+            style={{ backgroundColor: 'var(--cobalt-l)', color: 'var(--cobalt)' }}
           >
-            <div className="flex items-center justify-between gap-2">
-              <p className="truncate font-medium">{r.partner_name}</p>
-              {r.unread_count > 0 && (
-                <span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs text-white">
-                  {r.unread_count}
-                </span>
-              )}
-            </div>
-            <p className="truncate text-sm text-gray-600">About: {r.listing_title}</p>
-            <p className="truncate text-sm">{r.last_message_body}</p>
-            <p className="text-xs text-gray-500">
-              {new Date(r.last_message_at as string).toLocaleString('en-IN', {
-                dateStyle: 'short',
-                timeStyle: 'short',
-              })}
-            </p>
-          </Link>
-        ))}
+            <MessageCircle className="size-7" />
+          </span>
+          <p className="font-display text-lg font-bold">{t('selectConv')}</p>
+          <p className="text-sm" style={{ color: 'var(--ink2)' }}>
+            {t('selectConvSub')}
+          </p>
+        </div>
       </div>
     </div>
   )

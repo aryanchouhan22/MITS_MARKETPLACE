@@ -38,27 +38,39 @@ export default function ReportBox({ targetType, targetId }: Props) {
     setBusy(false)
   }
 
-  if (done) return <p className="text-sm text-green-700">Thanks. Your report was sent to the admins.</p>
+  if (done)
+    return (
+      <p className="text-xs font-semibold" style={{ color: 'var(--ok)' }}>
+        Thanks. Your report was sent to the admins.
+      </p>
+    )
 
   if (!open)
     return (
-      <button onClick={() => setOpen(true)} className="text-sm text-red-700 underline">
+      <button
+        onClick={() => setOpen(true)}
+        className="shrink-0 text-xs font-semibold underline underline-offset-2"
+        style={{ color: 'var(--danger-ink)' }}
+      >
         Report
       </button>
     )
 
   return (
-    <div className="space-y-2 rounded border p-3 text-sm">
-      <p className="font-medium">Report this {targetType}</p>
+    <div
+      className="mt-2 space-y-2 rounded-xl border p-3 text-xs"
+      style={{ backgroundColor: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
+    >
+      <p className="font-bold">Report this {targetType}</p>
       {targetType === 'conversation' && (
-        <p className="text-gray-600">
+        <p style={{ color: 'var(--ink2)' }}>
           Recent messages from this chat will be shared with admins to review your report.
         </p>
       )}
       <select
         value={reason}
         onChange={(e) => setReason(e.target.value)}
-        className="w-full rounded border px-2 py-1"
+        className="field-input py-1.5 text-xs"
       >
         {REASONS.map((r) => (
           <option key={r.value} value={r.value}>
@@ -70,20 +82,20 @@ export default function ReportBox({ targetType, targetId }: Props) {
         value={details}
         onChange={(e) => setDetails(e.target.value)}
         maxLength={1000}
-        rows={3}
+        rows={2}
         placeholder="Details (optional)"
-        className="w-full rounded border px-2 py-1"
+        className="field-input py-1.5 text-xs"
       />
-      {error && <p className="rounded bg-red-100 p-2 text-red-800">{error}</p>}
+      {error && <p className="alert-error">{error}</p>}
       <div className="flex gap-2">
         <button
           onClick={submit}
           disabled={busy}
-          className="rounded bg-red-600 px-3 py-1 text-white disabled:opacity-50"
+          className="h-8 rounded-lg bg-red-600 px-3 text-xs font-bold text-white disabled:opacity-50"
         >
           {busy ? 'Sending...' : 'Send report'}
         </button>
-        <button onClick={() => setOpen(false)} className="rounded border px-3 py-1">
+        <button onClick={() => setOpen(false)} className="btn-ghost h-8 px-3 text-xs">
           Cancel
         </button>
       </div>
